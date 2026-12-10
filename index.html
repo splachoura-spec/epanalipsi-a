@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Επανάληψη – Α΄ Δημοτικού</title>
+<style>
+  :root{
+    --bg:#f4fbf7; --ink:#1f2a44; --green:#1b5e4a; --leaf:#4caf7a; --red:#e4572e; --gold:#f2b134; --blue:#3a86c8; --purple:#8e5bb5;
+    --card:#ffffff; --soft:#eaf6f1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Comic Sans MS","Comic Neue","Trebuchet MS",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .top{display:flex;align-items:center;gap:12px;padding:14px 20px;background:var(--green);color:#fff}
+  .top h1{font-size:clamp(20px,3vw,30px);margin:0;flex:1}
+  .top button{background:rgba(255,255,255,.18);color:#fff;font-size:18px;padding:10px 16px;border-radius:14px}
+  .stars{font-size:22px;white-space:nowrap}
+  main{max-width:1100px;margin:0 auto;padding:22px}
+  .subjects{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:4vh}
+  .subject{border-radius:28px;padding:40px 20px;color:#fff;font-size:clamp(28px,4vw,44px);font-weight:bold;box-shadow:0 8px 0 rgba(0,0,0,.15);transition:transform .1s}
+  .subject:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.15)}
+  .subject .big{font-size:clamp(60px,9vw,110px);display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .ex{background:var(--card);border-radius:20px;padding:18px;text-align:left;font-size:20px;color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.08);display:flex;gap:12px;align-items:center;min-height:96px}
+  .ex .ic{font-size:40px}
+  .ex .n{display:inline-block;background:var(--soft);border-radius:10px;padding:2px 8px;font-size:14px;margin-bottom:4px}
+  .ex.done{outline:4px solid var(--leaf)}
+  .panel{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center;min-height:60vh;display:flex;flex-direction:column}
+  .instr{font-size:clamp(20px,2.6vw,28px);color:var(--green);font-weight:bold;margin:0 0 8px}
+  .dots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .dot{width:14px;height:14px;border-radius:50%;background:#d6e4dd}
+  .dot.ok{background:var(--leaf)} .dot.cur{background:var(--gold)}
+  .prompt{font-size:clamp(34px,6vw,68px);margin:12px 0 18px;line-height:1.25;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px}
+  .prompt .pic{font-size:clamp(70px,11vw,130px);line-height:1}
+  .prompt .small{font-size:clamp(22px,3vw,34px)}
+  .blank{display:inline-block;min-width:1.1em;border-bottom:6px solid var(--red);color:var(--red)}
+  .choices{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .choice{min-width:120px;padding:18px 26px;font-size:clamp(28px,4.5vw,48px);border-radius:22px;background:var(--soft);color:var(--ink);box-shadow:0 6px 0 #c5ddd2;transition:transform .08s}
+  .choice:active{transform:translateY(3px)}
+  .choice.right{background:var(--leaf);color:#fff;box-shadow:0 6px 0 #2f7d4f}
+  .choice.wrong{background:#ffd9cf;animation:shake .4s}
+  .choice.used{visibility:hidden}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  .answerline{min-height:1.4em;font-size:clamp(34px,5.5vw,60px);border-bottom:4px dashed #c5ddd2;margin:0 auto 18px;padding:0 20px;display:inline-block;min-width:50%}
+  .tools{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .tool{font-size:20px;padding:12px 18px;border-radius:16px;background:#eef2f7;color:var(--ink)}
+  .tool.speak{background:var(--blue);color:#fff}
+  .feedback{font-size:40px;height:52px}
+  .end{font-size:clamp(40px,7vw,80px);margin:auto}
+  .tens{display:flex;gap:10px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+  .ten{width:22px;height:200px;border-radius:6px;background:repeating-linear-gradient(to bottom,var(--blue) 0 18px,#fff 18px 20px);border:2px solid var(--blue)}
+  .one{width:22px;height:22px;border-radius:5px;background:var(--gold);border:2px solid #c98a10}
+  .ones{display:flex;flex-direction:column-reverse;gap:4px;margin-left:16px}
+  .objs{font-size:clamp(34px,5vw,56px);max-width:760px;line-height:1.3;letter-spacing:6px}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:640px;margin:0 auto}
+  .match .col{display:flex;flex-direction:column;gap:14px}
+  .match .choice.sel{outline:5px solid var(--gold)}
+  .letters{letter-spacing:.25em;font-size:clamp(38px,7vw,76px);color:var(--purple)}
+  .foot{text-align:center;color:#7a8a99;font-size:14px;margin:20px 0}
+  @media (max-width:640px){.subjects{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top">
+  <button id="homeBtn" title="Αρχή">🏠</button>
+  <h1 id="title">Ας παίξουμε και ας μάθουμε!</h1>
+  <div class="stars">⭐ <span id="starCount">0</span></div>
+  <button id="soundBtn" title="Ήχος">🔊</button>
+</div>
+<main id="app"></main>
+<div class="foot">Α΄ Δημοτικού · Εκπαιδευτήρια Παλλάδιο</div>
+
+<script>
+// ---------------- helpers ----------------
+const $ = s => document.querySelector(s);
+const app = $('#app');
+let stars = 0, soundOn = true;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const numChoices = (ans, min = 0, max = 50) => {
+  const s = new Set([ans]); const d = shuffle([1, -1, 2, -2]).concat([3, -3, 10, -10]);
+  for (const x of d) { const v = ans + x; if (v >= min && v <= max) s.add(v); if (s.size >= 3) break; }
+  return shuffle([...s]);
+};
+let actx;
+function beep(ok) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [523, 659, 784] : [220, 180];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, actx.currentTime + i * 0.12);
+      g.gain.exponentialRampToValueAtTime(0.18, actx.currentTime + i * 0.12 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + i * 0.12 + 0.2);
+      o.connect(g).connect(actx.destination); o.start(actx.currentTime + i * 0.12); o.stop(actx.currentTime + i * 0.12 + 0.22);
+    });
+  } catch (e) {}
+}
+function say(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'el-GR'; u.rate = 0.8;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('el'));
+  if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+$('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').textContent = soundOn ? '🔊' : '🔇'; };
+$('#homeBtn').onclick = () => home();
+const addStar = () => { stars++; $('#starCount').textContent = stars; };
+const done = JSON.parse(sessionStorageGet() || '{}');
+function sessionStorageGet() { try { return sessionStorage.getItem('done'); } catch (e) { return null; } }
+function markDone(id) { done[id] = true; try { sessionStorage.setItem('done', JSON.stringify(done)); } catch (e) {} }
+
+// ---------------- ΓΛΩΣΣΑ ----------------
+const LANG = [
+  { id: 'g1', icon: '🔤', name: 'Το γράμμα που λείπει', instr: 'Ποιο γράμμα λείπει;', type: 'choice',
+    items: [['_άτα','γ',['γ','λ','θ'],'🐱'],['λε_όνι','μ',['μ','ν','λ'],'🍋'],['καλά_ι','θ',['θ','τ','π'],'🧺'],['_ήλο','μ',['μ','ν','γ'],'🍎'],
+            ['πα_αγάλος','π',['π','τ','κ'],'🦜'],['_αγός','λ',['λ','γ','ρ'],'🐇'],['κα_ότο','ρ',['ρ','λ','ν'],'🥕'],['σπί_ι','τ',['τ','π','κ'],'🏠'],
+            ['_ερό','ν',['ν','μ','ρ'],'💧'],['γά_α','λ',['λ','τ','θ'],'🥛'],['_άλασσα','θ',['θ','τ','σ'],'🌊'],['κα_έλο','π',['π','τ','γ'],'🎩']]
+      .map(([w,a,c,p]) => ({ html: `<div class="pic">${p}</div><div>${w.replace('_','<span class="blank">?</span>')}</div>`, answer: a, choices: c, after: w.replace('_', a) })) },
+  { id: 'g2', icon: '🧩', name: 'Φτιάχνω τη λέξη', instr: 'Πάτα τις συλλαβές με τη σωστή σειρά!', type: 'order',
+    items: [['🐱',['γά','τα']],['🍎',['μή','λο']],['🥕',['κα','ρό','το']],['🍋',['λε','μό','νι']],['🧺',['κα','λά','θι']],
+            ['🦜',['πα','πα','γά','λος']],['🐫',['κα','μή','λα']],['🥔',['πα','τά','τα']],['🍄',['μα','νι','τά','ρι']],['🍒',['κε','ρά','σι']]]
+      .map(([p, s]) => ({ html: `<div class="pic">${p}</div>`, parts: s, joiner: '' })) },
+  { id: 'g3', icon: '👏', name: 'Πόσες συλλαβές;', instr: 'Χτυπάμε παλαμάκια! Πόσες συλλαβές έχει η λέξη;', type: 'choice',
+    items: [['γη',1,'🌍'],['νερό',2,'💧'],['γάτα',2,'🐱'],['λαγός',2,'🐇'],['καλάθι',3,'🧺'],['λεμόνι',3,'🍋'],['παπαγάλος',4,'🦜'],['μανιτάρι',4,'🍄'],['κερί',2,'🕯️'],['καρότο',3,'🥕']]
+      .map(([w, n, p]) => ({ html: `<div class="pic">${p}</div><div>${w}</div>`, answer: String(n), choices: ['1','2','3','4'], say: w })) },
+  { id: 'g4', icon: '📝', name: 'ο, η ή το;', instr: 'Διάλεξε το σωστό άρθρο!', type: 'choice',
+    items: [['γάτα','η','🐱'],['λαγός','ο','🐇'],['λεμόνι','το','🍋'],['καλάθι','το','🧺'],['κότα','η','🐔'],['παπαγάλος','ο','🦜'],
+            ['σπίτι','το','🏠'],['καμήλα','η','🐫'],['ήλιος','ο','☀️'],['μήλο','το','🍎'],['θάλασσα','η','🌊'],['τρένο','το','🚂']]
+      .map(([w, a, p]) => ({ html: `<div class="pic">${p}</div><div><span class="blank">?</span> ${w}</div>`, answer: a, choices: ['ο','η','το'], after: a + ' ' + w })) },
+  { id: 'g5', icon: '🖼️', name: 'Εικόνα και λέξη', instr: 'Τι βλέπεις; Διάλεξε τη σωστή λέξη!', type: 'choice',
+    items: [['🐱','γάτα',['γάτα','κότα','πίτα']],['🍋','λεμόνι',['λεμόνι','πεπόνι','μέλι']],['🚂','τρένο',['τρένο','νερό','κερί']],['🐔','κότα',['κότα','γάτα','πόρτα']],
+            ['🥛','γάλα',['γάλα','γάτα','μήλα']],['🎩','καπέλο',['καπέλο','καρότο','καλάθι']],['⭐','αστέρι',['αστέρι','ποτήρι','κερί']],['🍈','πεπόνι',['πεπόνι','λεμόνι','πανί']],
+            ['🏝️','νησί',['νησί','νερό','γη']],['🍯','μέλι',['μέλι','μήλο','γάλα']],['⏰','ρολόι',['ρολόι','ρίγανη','λαγός']],['🐫','καμήλα',['καμήλα','καλάθι','μαμά']]]
+      .map(([p, a, c]) => ({ html: `<div class="pic">${p}</div>`, answer: a, choices: c, small: true })) },
+  { id: 'g6', icon: '🔠', name: 'Κεφαλαία και μικρά', instr: 'Βρες τα ζευγάρια: πάτα ένα κεφαλαίο και μετά το μικρό του!', type: 'match',
+    items: [[['Γ','γ'],['Λ','λ'],['Μ','μ'],['Η','η'],['Θ','θ']], [['Ρ','ρ'],['Π','π'],['Σ','σ'],['Ν','ν'],['Κ','κ']], [['Α','α'],['Τ','τ'],['Ε','ε'],['Ο','ο'],['Ι','ι']]] },
+  { id: 'g7', icon: '🍎', name: 'Ένα ή πολλά;', instr: 'Ένα… και πολλά; Διάλεξε τη σωστή λέξη!', type: 'choice',
+    items: [['μήλο','μήλα','μήλες','🍎'],['λεμόνι','λεμόνια','λεμόνες','🍋'],['καπέλο','καπέλα','καπέλες','🎩'],['σπίτι','σπίτια','σπίτες','🏠'],
+            ['καρότο','καρότα','καρότες','🥕'],['κεράσι','κεράσια','κεράσες','🍒'],['τρένο','τρένα','τρένες','🚂'],['πεπόνι','πεπόνια','πεπόνες','🍈']]
+      .map(([one, many, bad, p]) => ({ html: `<div class="small">ένα ${one} ${p}</div><div class="small">πολλά <span class="blank">?</span> ${p}${p}${p}</div>`, answer: many, choices: shuffle([many, bad]), small: true })) },
+  { id: 'g8', icon: '❓', name: 'Τελεία ή ερωτηματικό;', instr: 'Τι βάζουμε στο τέλος; Τελεία (.) ή ερωτηματικό (;)', type: 'choice',
+    items: ['Πού είναι η γάτα|;','Η γάτα είναι στο σπίτι|.','Λες να είναι στο καλάθι|;','Ο Τάσος έχει ένα λεμόνι|.','Η μαμά έχει γάλα|.','Πού είναι ο λαγός|;','Η Λένα έχει ένα καπέλο|.','Πού είναι το τρένο|;']
+      .map(x => { const [t, a] = x.split('|'); return { html: `<div class="small">${t}<span class="blank">?</span></div>`, answer: a, choices: ['.', ';'], say: t }; }) },
+  { id: 'g9', icon: '👍', name: 'Σωστό ή λάθος;', instr: 'Διάβασε την πρόταση. Είναι σωστή ή λάθος;', type: 'choice',
+    items: [['Το λεμόνι είναι κίτρινο.','👍'],['Το γάλα είναι πράσινο.','👎'],['Το σπίτι έχει πόρτα.','👍'],['Ο Τάσος είναι ένα λεμόνι.','👎'],
+            ['Το νερό είναι κόκκινο.','👎'],['Το μήλο είναι κόκκινο.','👍'],['Η θάλασσα έχει νερό.','👍'],['Η καμήλα είναι μικρή.','👎']]
+      .map(([t, a]) => ({ html: `<div class="small">${t}</div>`, answer: a, choices: ['👍','👎'], say: t })) },
+  { id: 'g10', icon: '🧱', name: 'Φτιάχνω πρόταση', instr: 'Πάτα τις λέξεις με τη σωστή σειρά!', type: 'order',
+    items: [['Η','γάτα','είναι','στο','σπίτι.'],['Η','Λένα','έχει','ένα','μήλο.'],['Το','λεμόνι','είναι','κίτρινο.'],['Ο','λαγός','είναι','στο','καλάθι.'],['Η','μαμά','έχει','γάλα.'],['Ο','Τάσος','έχει','ένα','καπέλο.']]
+      .map(w => ({ html: '', parts: w, joiner: ' ' })) },
+  { id: 'g11', icon: '🔍', name: 'Η κρυμμένη λέξη', instr: 'Ποια λέξη κρύβεται μέσα στα γράμματα;', type: 'choice',
+    items: [['ΚΓΑΤΑΠ','ΓΑΤΑ',['ΓΑΤΑ','ΚΟΤΑ','ΠΙΤΑ']],['ΜΗΛΟΡΣ','ΜΗΛΟ',['ΜΗΛΟ','ΜΕΛΙ','ΓΑΛΑ']],['ΤΛΕΜΟΝΙ','ΛΕΜΟΝΙ',['ΛΕΜΟΝΙ','ΠΕΠΟΝΙ','ΠΑΝΙ']],
+            ['ΣΠΙΤΙΚ','ΣΠΙΤΙ',['ΣΠΙΤΙ','ΠΙΤΑ','ΚΕΡΙ']],['ΠΑΓΑΛΑΝ','ΓΑΛΑ',['ΓΑΛΑ','ΓΑΤΑ','ΜΗΛΑ']],['ΝΕΡΟΘΗ','ΝΕΡΟ',['ΝΕΡΟ','ΤΡΕΝΟ','ΚΕΡΙ']],['ΘΛΑΓΟΣΤ','ΛΑΓΟΣ',['ΛΑΓΟΣ','ΣΑΚΟΣ','ΓΑΤΑ']]]
+      .map(([l, a, c]) => ({ html: `<div class="letters">${l}</div>`, answer: a, choices: c, small: true })) },
+  { id: 'g12', icon: '✍️', name: 'Υπαγόρευση', instr: 'Άκου τη λέξη και γράψε τη στο τετράδιο!', type: 'dictation',
+    items: ['γάτα','γάλα','λεμόνι','καλάθι','μήλο','λαγός','παπαγάλος','θάλασσα','Λες να είναι στο καλάθι;'] },
+];
+
+// ---------------- ΜΑΘΗΜΑΤΙΚΑ ----------------
+const MATH = [
+  { id: 'm1', icon: '👣', name: 'Πριν και μετά', instr: 'Ποιος αριθμός λείπει;', type: 'choice',
+    items: [[25,'μετά'],[19,'μετά'],[30,'πριν'],[41,'μετά'],[12,'πριν'],[39,'μετά'],[47,'πριν'],[20,'πριν'],[33,'μετά'],[49,'μετά']]
+      .map(([n, w]) => { const a = w === 'μετά' ? n + 1 : n - 1; return { html: w === 'μετά' ? `<div>${n} , <span class="blank">?</span></div><div class="small">Ποιος έρχεται μετά το ${n};</div>` : `<div><span class="blank">?</span> , ${n}</div><div class="small">Ποιος είναι πριν από το ${n};</div>`, answer: String(a), choices: numChoices(a).map(String) }; }) },
+  { id: 'm2', icon: '🪜', name: 'Μετράω ανά…', instr: 'Συνέχισε το μέτρημα!', type: 'choice',
+    items: [[[10,20,null,40],30],[[2,4,6,null],8],[[5,10,15,null],20],[[30,31,32,null],33],[[20,30,null,50],40],[[12,14,16,null],18],[[45,46,null,48],47],[[5,10,null,20],15]]
+      .map(([seq, a]) => ({ html: `<div>${seq.map(x => x === null ? '<span class="blank">?</span>' : x).join(' , ')}</div>`, answer: String(a), choices: numChoices(a).map(String) })) },
+  { id: 'm3', icon: '🧮', name: 'Δεκάδες και μονάδες', instr: 'Μέτρα τις δεκάδες (μπάρες) και τις μονάδες (κυβάκια). Ποιος αριθμός είναι;', type: 'choice',
+    items: [23,31,14,42,35,50,27,18].map(n => {
+      const t = Math.floor(n / 10), o = n % 10;
+      return { html: `<div class="tens">${'<div class="ten"></div>'.repeat(t)}<div class="ones">${'<div class="one"></div>'.repeat(o)}</div></div>`, answer: String(n), choices: (() => { const sw = o * 10 + t; const c = [n]; if (o > 0 && sw <= 50 && sw !== n) c.push(sw); c.push(n + 1 <= 50 ? n + 1 : n - 1); if (c.length < 3) c.push(n - 10 > 0 ? n - 10 : n + 2); return shuffle([...new Set(c)]).map(String); })(),
+        after: `${t} δεκάδες και ${o} μονάδες = ${n}` }; }) },
+  { id: 'm4', icon: '🐊', name: 'Μεγαλύτερο, μικρότερο, ίσο', instr: 'Βάλε το σωστό σύμβολο: < , = ή >', type: 'choice',
+    items: [[23,32],[40,14],[17,17],[45,38],[29,30],[11,19],[50,49],[26,26],[8,18],[33,13]]
+      .map(([a, b]) => ({ html: `<div>${a} <span class="blank">?</span> ${b}</div>`, answer: a < b ? '<' : a > b ? '>' : '=', choices: ['<','=','>'] })) },
+  { id: 'm5', icon: '➕', name: 'Προσθέσεις', instr: 'Πόσο κάνει;', type: 'choice',
+    items: [[5,3],[7,2],[6,4],[2,7],[11,6],[12,4],[10,7],[14,5],[3,3],[13,2],[15,4],[8,1]]
+      .map(([a, b]) => ({ html: `<div>${a} + ${b} = <span class="blank">?</span></div>`, answer: String(a + b), choices: numChoices(a + b, 0, 20).map(String) })) },
+  { id: 'm6', icon: '➖', name: 'Αφαιρέσεις', instr: 'Πόσο κάνει;', type: 'choice',
+    items: [[9,4],[8,3],[10,6],[7,7],[15,3],[18,5],[20,10],[16,6],[19,4],[6,2],[14,1],[17,5]]
+      .map(([a, b]) => ({ html: `<div>${a} − ${b} = <span class="blank">?</span></div>`, answer: String(a - b), choices: numChoices(a - b, 0, 20).map(String) })) },
+  { id: 'm7', icon: '🕵️', name: 'Ο αριθμός που λείπει', instr: 'Ποιος αριθμός κρύβεται;', type: 'choice',
+    items: [['6 + ? = 10',4],['? + 3 = 8',5],['9 − ? = 5',4],['12 + ? = 15',3],['? + 4 = 9',5],['10 − ? = 7',3],['13 + ? = 18',5],['17 − ? = 14',3]]
+      .map(([t, a]) => ({ html: `<div>${t.replace('?', '<span class="blank">?</span>')}</div>`, answer: String(a), choices: numChoices(a, 0, 20).map(String) })) },
+  { id: 'm8', icon: '🎄', name: 'Μετράω τα αντικείμενα', instr: 'Μέτρα! Πόσα είναι;', type: 'choice',
+    items: [['🎄',7],['⭐',12],['🍎',9],['🎁',15],['❄️',18],['🔔',11],['🍪',14],['🧦',20]]
+      .map(([e, n]) => ({ html: `<div class="objs">${(e + ' ').repeat(n)}</div>`, answer: String(n), choices: numChoices(n, 1, 20).map(String) })) },
+  { id: 'm9', icon: '📖', name: 'Προβλήματα', instr: 'Άκου το πρόβλημα και βρες τη λύση!', type: 'choice',
+    items: [['Η Λένα έχει 8 καραμέλες. Η γιαγιά της δίνει 2 ακόμα. Πόσες καραμέλες έχει τώρα;',10,'🍬'],
+            ['Στο κλαδί κάθονται 15 πουλάκια. Πετάνε τα 4. Πόσα πουλάκια μένουν;',11,'🐦'],
+            ['Στο χριστουγεννιάτικο δέντρο βάλαμε 12 κόκκινες μπάλες και 5 χρυσές. Πόσες μπάλες βάλαμε;',17,'🎄'],
+            ['Στο καλάθι έχει 9 λεμόνια. Η μαμά παίρνει τα 3. Πόσα λεμόνια μένουν;',6,'🍋'],
+            ['Στην τάξη έχει 10 κορίτσια και 7 αγόρια. Πόσα παιδιά έχει η τάξη;',17,'👧'],
+            ['Η μαμά έψησε 16 κουλουράκια. Φάγαμε τα 5. Πόσα κουλουράκια έμειναν;',11,'🍪']]
+      .map(([t, a, p]) => ({ html: `<div class="pic">${p}</div><div class="small">${t}</div>`, answer: String(a), choices: numChoices(a, 0, 20).map(String), say: t })) },
+];
+
+// ---------------- screens ----------------
+function home() {
+  $('#title').textContent = 'Ας παίξουμε και ας μάθουμε!';
+  app.innerHTML = `<div class="subjects">
+    <button class="subject" style="background:var(--red)" id="sL"><span class="big">📚</span>Γλώσσα</button>
+    <button class="subject" style="background:var(--blue)" id="sM"><span class="big">🔢</span>Μαθηματικά</button></div>`;
+  $('#sL').onclick = () => menu('Γλώσσα', LANG);
+  $('#sM').onclick = () => menu('Μαθηματικά', MATH);
+}
+function menu(name, list) {
+  $('#title').textContent = name;
+  app.innerHTML = `<div class="grid">${list.map((e, i) => `<button class="ex ${done[e.id] ? 'done' : ''}" data-i="${i}"><span class="ic">${e.icon}</span><span><span class="n">Άσκηση ${i + 1}</span><br>${e.name}${done[e.id] ? ' ✅' : ''}</span></button>`).join('')}</div>`;
+  app.querySelectorAll('.ex').forEach(b => b.onclick = () => run(name, list, +b.dataset.i));
+}
+function frame(name, ex, idx, total) {
+  $('#title').textContent = `${name} · ${ex.name}`;
+  app.innerHTML = `<div class="panel"><p class="instr">${ex.instr}</p>
+    <div class="dots">${Array.from({ length: total }, (_, i) => `<span class="dot ${i < idx ? 'ok' : i === idx ? 'cur' : ''}"></span>`).join('')}</div>
+    <div class="prompt" id="prompt"></div><div class="feedback" id="fb"></div><div class="choices" id="choices"></div>
+    <div class="tools" id="tools"></div></div>`;
+}
+function finish(name, list, i) {
+  markDone(list[i].id);
+  beep(true);
+  app.innerHTML = `<div class="panel"><div class="end">🎉 Μπράβο σας! 🎉<br>⭐⭐⭐</div>
+    <div class="tools"><button class="tool" id="again">🔁 Ξανά</button><button class="tool" id="back">📋 Όλες οι ασκήσεις</button>${i + 1 < list.length ? '<button class="tool speak" id="next">Επόμενη άσκηση ➡️</button>' : ''}</div></div>`;
+  $('#again').onclick = () => run(name, list, i);
+  $('#back').onclick = () => menu(name, list);
+  if ($('#next')) $('#next').onclick = () => run(name, list, i + 1);
+}
+function toolsRow(name, list, i, extra = '') {
+  const t = $('#tools');
+  t.innerHTML = `${extra}<button class="tool" id="skip">⏭️ Επόμενο</button><button class="tool" id="menuB">📋 Ασκήσεις</button>`;
+  $('#menuB').onclick = () => menu(name, list);
+}
+function run(name, list, i) {
+  const ex = list[i];
+  if (ex.type === 'match') return runMatch(name, list, i);
+  const items = ex.type === 'dictation' ? ex.items : ex.items;
+  let k = 0;
+  const show = () => {
+    if (k >= items.length) return finish(name, list, i);
+    frame(name, ex, k, items.length);
+    const it = items[k];
+    const next = () => { k++; show(); };
+    if (ex.type === 'dictation') {
+      $('#prompt').innerHTML = `<div class="pic">✍️</div><div class="small" id="hid">Λέξη ${k + 1}</div>`;
+      toolsRow(name, list, i, `<button class="tool speak" id="sp">🔊 Άκου</button><button class="tool" id="reveal">👀 Δείξε τη λέξη</button>`);
+      $('#sp').onclick = () => say(it);
+      $('#reveal').onclick = () => { $('#hid').innerHTML = `<span style="font-size:1.6em;color:var(--green)">${it}</span>`; };
+      $('#skip').onclick = next;
+      setTimeout(() => say(it), 300);
+      return;
+    }
+    $('#prompt').innerHTML = it.html;
+    toolsRow(name, list, i, it.say ? `<button class="tool speak" id="sp">🔊 Άκου</button>` : '');
+    if (it.say) $('#sp').onclick = () => say(it.say);
+    $('#skip').onclick = next;
+    const box = $('#choices');
+    if (ex.type === 'choice') {
+      it.choices.forEach(c => {
+        const b = document.createElement('button'); b.className = 'choice'; b.textContent = c;
+        if (it.small) b.style.fontSize = 'clamp(24px,3.6vw,40px)';
+        b.onclick = () => {
+          if (c === it.answer) {
+            b.classList.add('right'); beep(true); addStar(); $('#fb').textContent = '✔️ Μπράβο!';
+            box.querySelectorAll('button').forEach(x => x.disabled = true);
+            const bl = document.querySelector('.blank'); if (bl) { bl.textContent = it.answer; bl.style.borderColor = 'var(--leaf)'; bl.style.color = 'var(--leaf)'; }
+            if (it.after) $('#fb').textContent = '✔️ ' + it.after;
+            setTimeout(next, 1400);
+          } else { b.classList.add('wrong'); beep(false); $('#fb').textContent = '🤔 Ξαναπροσπάθησε!'; setTimeout(() => b.classList.remove('wrong'), 450); }
+        };
+        box.appendChild(b);
+      });
+    } else if (ex.type === 'order') {
+      const line = document.createElement('div'); line.className = 'answerline'; line.innerHTML = '&nbsp;';
+      $('#prompt').appendChild(line);
+      let pos = 0, built = [];
+      shuffle(it.parts.map((p, idx) => ({ p, idx }))).forEach(({ p }) => {
+        const b = document.createElement('button'); b.className = 'choice'; b.textContent = p;
+        b.onclick = () => {
+          if (p === it.parts[pos]) {
+            built.push(p); pos++; b.classList.add('used'); line.textContent = built.join(it.joiner); beep(true);
+            if (pos === it.parts.length) { addStar(); $('#fb').textContent = '✔️ Μπράβο!'; line.style.color = 'var(--green)'; setTimeout(next, 1500); }
+          } else { b.classList.add('wrong'); beep(false); setTimeout(() => b.classList.remove('wrong'), 450); }
+        };
+        box.appendChild(b);
+      });
+    }
+  };
+  show();
+}
+function runMatch(name, list, i) {
+  const ex = list[i]; let r = 0;
+  const round = () => {
+    if (r >= ex.items.length) return finish(name, list, i);
+    frame(name, ex, r, ex.items.length);
+    const pairs = ex.items[r]; let sel = null, found = 0;
+    $('#prompt').innerHTML = `<div class="match"><div class="col" id="cu"></div><div class="col" id="cl"></div></div>`;
+    toolsRow(name, list, i); $('#skip').onclick = () => { r++; round(); };
+    shuffle(pairs).forEach(([U]) => {
+      const b = document.createElement('button'); b.className = 'choice'; b.textContent = U;
+      b.onclick = () => { if (b.classList.contains('right')) return; document.querySelectorAll('#cu .choice').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); sel = b; };
+      $('#cu').appendChild(b);
+    });
+    shuffle(pairs).forEach(([U, l]) => {
+      const b = document.createElement('button'); b.className = 'choice'; b.textContent = l;
+      b.onclick = () => {
+        if (!sel || b.classList.contains('right')) return;
+        if (pairs.find(p => p[0] === sel.textContent)[1] === l) {
+          sel.classList.remove('sel'); sel.classList.add('right'); b.classList.add('right'); beep(true); addStar(); sel = null; found++;
+          if (found === pairs.length) { $('#fb').textContent = '✔️ Μπράβο!'; setTimeout(() => { r++; round(); }, 1300); }
+        } else { b.classList.add('wrong'); beep(false); setTimeout(() => b.classList.remove('wrong'), 450); }
+      };
+      $('#cl').appendChild(b);
+    });
+  };
+  round();
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+home();
+</script>
+</body>
+</html>
