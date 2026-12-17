@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Γύρος ανάγνωσης – Α΄ Δημοτικού</title>
+<meta name="claude:search" content="Ένα παιχνίδι για όλη την τάξη της Α΄ Δημοτικού, για τον πίνακα ή τον προβολέα. Κάθε παιδί με τη σειρά του παίρνει μια κάρτα: ανάγνωση σύντομου κειμένου, συλλαβισμός, ένα και πολλά, βρες τη λέξη, φτιάξε την πρόταση ή βρες το γράμμα που λείπει. Χειμωνιάτικο σκηνικό με χιόνι, μεγάλα γράμματα και αστέρια της τάξης.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#163a6b,#0b1d38);--card:light-dark(#ffffff,#16263f);--ink:light-dark(#14213d,#eef3fb);--soft:light-dark(#5b6b85,#a9b6cc);--red:#e63946;--gold:#ffc83d;--green:#2a9d6f;--line:light-dark(#dfe6f0,#2c3e5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font:18px/1.5 Andika,"Comic Sans MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 20px}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px clamp(14px,3vw,32px);color:#fff}
+header h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.05}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 16px;font-weight:700;font-size:clamp(17px,2vw,22px);white-space:nowrap}
+.pill b{color:var(--gold)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 28px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,44px);box-shadow:0 18px 40px rgba(0,0,0,.25);min-height:62vh;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.child{font-size:clamp(26px,4vw,44px);font-weight:700;line-height:1.05;color:var(--red)}
+.tag{font-weight:700;border-radius:999px;padding:6px 16px;color:#fff;font-size:18px}
+.task{font-size:clamp(20px,2.6vw,28px);color:var(--soft);margin:0}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.read{font-size:clamp(30px,5.4vw,62px);line-height:1.45;font-weight:700;max-width:22ch}
+.read span{border-radius:10px;padding:0 4px;transition:background .15s}
+.read span.on{background:var(--gold);color:#14213d}
+.big{font-size:clamp(46px,9vw,110px);font-weight:700;line-height:1.1;letter-spacing:.02em}
+.pic{font-size:clamp(80px,14vw,160px);line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.opt{background:light-dark(#eef3fb,#22385a);color:var(--ink);font-size:clamp(24px,3.6vw,40px);font-weight:700;min-width:120px;padding:14px 26px;border:3px solid transparent}
+.opt.ok{background:var(--green);color:#fff}
+.opt.no{background:var(--red);color:#fff;opacity:.85}
+.syl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.syl span{font-size:clamp(40px,7vw,84px);font-weight:700;padding:4px 18px;border-radius:18px;color:#fff}
+.answer{min-height:2.6em;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;border-bottom:4px dashed var(--line);padding:8px 4px;width:100%}
+.chip{font-size:clamp(24px,3.6vw,40px);font-weight:700;background:light-dark(#fff4d6,#3b3216);color:var(--ink);padding:8px 20px}
+.msg{font-size:clamp(24px,3.4vw,36px);font-weight:700;min-height:1.4em}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.b-star{background:var(--gold);color:#14213d;font-weight:700;font-size:22px}
+.b-show{background:light-dark(#eef3fb,#22385a);color:var(--ink);font-weight:700;font-size:20px}
+.b-next{background:var(--red);color:#fff;font-weight:700;font-size:22px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.done{background:var(--gold)}.dots i.now{background:#fff;outline:3px solid var(--gold)}
+.setup{align-items:center;justify-content:center;text-align:center}
+.setup h2{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:0;color:var(--red)}
+.setup p{max-width:60ch;margin:0 auto;font-size:19px}
+.count{display:flex;gap:14px;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.count input{width:110px;font:inherit;font-size:30px;text-align:center;border:3px solid var(--line);border-radius:14px;padding:6px;background:var(--card);color:var(--ink)}
+.types{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.note{font-size:14px;color:var(--soft)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;width:100%;max-width:820px}
+.mode{color:#fff;font-weight:700;font-size:clamp(22px,2.6vw,28px);min-height:84px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.mode:active{transform:translateY(3px)}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <h1>Γύρος ανάγνωσης ❄️</h1>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <span class="pill">Αστέρια τάξης: <b id="stars">0</b> ⭐</span>
+    <span class="pill" id="turn">Έτοιμοι;</span>
+  </div>
+</header>
+<main>
+  <section class="card" id="card"></section>
+  <div class="dots" id="dots"></div>
+</main>
+<script>
+{
+const C={read:['Ανάγνωση','#e63946'],syll:['Συλλαβισμός','#2a9d6f'],plural:['Ένα – πολλά','#7b4fd6'],pic:['Βρες τη λέξη','#e07a1f'],order:['Φτιάξε την πρόταση','#1f7ae0'],miss:['Ποιο γράμμα λείπει;','#c2378b']};
+const READ=[
+'Η Μαρία έχει μια γάτα.|Η γάτα έχει πράσινα μάτια.',
+'Ο Ζήσης έχει ένα ζάρι|κι ένα κόκκινο τόπι.',
+'Χάσαμε τη γάτα!|Τρέχα, Νίκη, τρέχα γρήγορα!',
+'Ένα λεμόνι με φτερά!|Πετά πάνω από το σπίτι.',
+'Ο παπαγάλος μιλά:|«Καλημέρα, Ελένη!»',
+'Έχασα τον χάρακα.|Νάτος, πάνω στο τραπέζι!',
+'Η Λίνα έχει μήλα,|πορτοκάλια κι ένα λεμόνι.',
+'Η Κατερίνα κρατά|ένα κόκκινο μήλο.',
+'Ο Μανόλης έχει ένα αεροπλάνο.|Το αεροπλάνο πετά, πετά!',
+'Η γιαγιά έχει ένα μεγάλο χαλί|κι ένα τραπέζι.',
+'Χιόνι! Χιόνι!|Πάμε, Νίκη, πάμε στο χιόνι!',
+'Το έλατο έχει|ένα μεγάλο αστέρι.',
+'Ο Λάκης έχει καραμέλες.|Μία για τη Μαρία, μία για τον Χάρη!',
+'Η Ελένη έχει ένα κόκκινο καπέλο|κι ένα πράσινο κασκόλ.',
+'Μαμά, πάμε στο πάρκο;|Πάμε, Ζήση, πάμε!',
+'Ο Χάρης κρατά χαρτί|κι έναν χάρακα.',
+'Η Νίκη κρατά ένα άσπρο γατάκι.|Τι μικρό γατάκι!',
+'Ο Τάκης έχει ένα ποτήρι γάλα.|Μμμ, τι γλυκό γάλα!',
+'Η Ελένη έχει ένα χαρτί.|Γράφω «Χαρά» στο χαρτί!',
+'Πάμε στο σπίτι της γιαγιάς.|Η γιαγιά έχει πίτα!',
+'Το λεμόνι πετά πάνω από το έλατο.|Τι περίεργο λεμόνι!',
+'Ο Ζήσης κρατά τα ζάρια.|Έλα, Λάκη, πάμε!',
+'Η μαμά έχει ένα κόκκινο χαλί.|Το χαλί έχει αστέρια!',
+'Η Μαρία έχει πολλά κεράσια.|Ένα για τον παπαγάλο;',
+'Ο παπαγάλος έχει πράσινα φτερά|κι ένα κόκκινο κεφάλι.',
+'Χιόνι στο σπίτι, χιόνι στο έλατο,|χιόνι στο πάρκο!'];
+const SYLL=['γά-τα','πα-πα-γά-λος','λε-μό-νι','κα-ρα-μέ-λα','χά-ρα-κας','ζά-ρι','χα-λί','μή-λο','χιό-νι','α-ε-ρο-πλά-νο','πορ-το-κά-λι','τρα-πέ-ζι','σπί-τι','α-στέ-ρι','κα-πέ-λο','χαρ-τί','φτε-ρά','μα-μά','για-γιά','έ-λα-το'];
+const PLUR=[['το λεμόνι','🍋','τα λεμόνια','τα λεμόνα','τα λεμόνες'],['το ζάρι','🎲','τα ζάρια','τα ζάρα','τα ζάρες'],['το σπίτι','🏠','τα σπίτια','τα σπίτα','τα σπίτες'],['το αστέρι','⭐','τα αστέρια','τα αστέρα','τα αστέρες'],['το κεράσι','🍒','τα κεράσια','τα κεράσα','τα κεράσες'],['το πορτοκάλι','🍊','τα πορτοκάλια','τα πορτοκάλα','τα πορτοκάλες'],['το τόπι','⚽','τα τόπια','τα τόπα','τα τόπες'],['το χέρι','✋','τα χέρια','τα χέρα','τα χέρες'],['το ποτήρι','🥛','τα ποτήρια','τα ποτήρα','τα ποτήρες'],['το αγόρι','👦','τα αγόρια','τα αγόρα','τα αγόρες'],['το τραπέζι','🍽️','τα τραπέζια','τα τραπέζα','τα τραπέζες']];
+const PIC=[['🍋','λεμόνι'],['🐱','γάτα'],['🍎','μήλο'],['🦜','παπαγάλος'],['🍬','καραμέλα'],['🏠','σπίτι'],['⭐','αστέρι'],['✈️','αεροπλάνο'],['🎲','ζάρι'],['🎩','καπέλο'],['❄️','χιόνι'],['🍊','πορτοκάλι'],['📏','χάρακας'],['🎄','έλατο'],['🍒','κεράσι']];
+const ORDER=['Η γάτα έχει πράσινα μάτια.','Ο Ζήσης έχει ένα ζάρι.','Το λεμόνι έχει φτερά.','Έχασα τον χάρακα.','Ο παπαγάλος μιλά.','Η γιαγιά έχει ένα χαλί.','Το έλατο έχει αστέρι.','Ο Λάκης έχει καραμέλες.','Τρέχα γρήγορα, Νίκη!'];
+const MISS=[['γάτα',2],['λεμόνι',2],['ζάρι',0],['χαλί',2],['μήλο',2],['χιόνι',0],['παπαγάλος',2],['σπίτι',3],['καπέλο',2],['τραπέζι',3],['αστέρι',1],['χάρακας',0],['μαμά',2],['φτερά',2]];
+const PAT=['read','syll','plural','read','pic','order','read','miss','plural','syll'];
+const COLS=['#e63946','#2a9d6f','#1f7ae0','#e07a1f','#7b4fd6'];
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={phase:'setup',n:26,i:0,stars:0,deck:[],ans:[],done:false};
+
+function build(n,mode){
+  const pools={read:sh(READ.map((_,k)=>k)),syll:sh(SYLL.map((_,k)=>k)),plural:sh(PLUR.map((_,k)=>k)),pic:sh(PIC.map((_,k)=>k)),order:sh(ORDER.map((_,k)=>k)),miss:sh(MISS.map((_,k)=>k))};
+  const used={};const off=Math.random()*PAT.length|0;
+  return Array.from({length:n},(_,i)=>{const t=mode&&mode!=='mix'?mode:PAT[(i+off)%PAT.length];used[t]=(used[t]||0);const k=pools[t][used[t]++%pools[t].length];
+    const c={t,k};
+    if(t==='plural')c.o=sh(PLUR[k].slice(2));
+    if(t==='pic'){const w=PIC[k][1];c.o=sh([w,...sh(PIC.filter(p=>p[1]!==w)).slice(0,2).map(p=>p[1])])}
+    if(t==='order')c.o=sh(ORDER[k].split(' ').map((w,j)=>j));
+    if(t==='miss'){const [w,p]=MISS[k];const L=w[p];c.o=sh([L,...sh([...'τμζλχπσκρν'].filter(x=>x!==L)).slice(0,2)])}
+    if(t==='syll')c.o=[1,2,3,4,5];
+    return c});
+}
+function setStars(){$('stars').textContent=S.stars}
+function dots(){const d=$('dots');if(S.phase!=='play'){d.innerHTML='';return}
+  d.innerHTML=S.deck.map((_,j)=>`<i class="${j<S.i?'done':j===S.i?'now':''}" title="Παιδί ${j+1}"></i>`).join('')}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+
+function render(){
+  setStars();dots();save();
+  const el=$('card');
+  if(S.phase==='setup'){
+    $('turn').textContent='Έτοιμοι;';
+    el.className='card setup';
+    el.innerHTML=`<h2>Ο καθένας με τη σειρά του!</h2>
+    <p>Διάλεξε άσκηση. Κάθε παιδί σηκώνεται με τη σειρά του και παίρνει μια κάρτα. Τα αστέρια της τάξης μαζεύονται από άσκηση σε άσκηση.</p>
+    <label class="count" for="n">Παιδιά σήμερα: <input id="n" type="number" min="1" max="40" value="${S.n}" inputmode="numeric"></label>
+    <div class="modes">${Object.entries(C).map(([k,[n,c]])=>`<button class="mode" data-m="${k}" style="background:${c}">${n}${S.played?.includes(k)?' ✓':''}</button>`).join('')}
+    <button class="mode" data-m="mix" style="background:#14213d">Όλα ανακατεμένα${S.played?.includes('mix')?' ✓':''}</button></div>
+    <div class="bar"><button class="b-show" id="reset">Νέο μάθημα (μηδενίζω τα αστέρια)</button></div>
+    <p class="note">Τα κείμενα είναι γραμμένα με τα γράμματα που έχουμε μάθει μέχρι το Χ, χ, χωρίς δίψηφα.</p>`;
+    el.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const v=Math.max(1,Math.min(40,parseInt($('n').value)||26));const m=b.dataset.m;
+      S={phase:'play',mode:m,n:v,i:0,stars:S.stars||0,played:[...new Set([...(S.played||[]),m])],deck:build(v,m),ans:[],done:false};render()});
+    $('reset').onclick=()=>{S.stars=0;S.played=[];render()};
+    return;
+  }
+  if(S.phase==='end'){
+    $('turn').textContent='Τέλος!';
+    el.className='card setup';
+    el.innerHTML=`<div class="pic">🌟</div><h2>Μπράβο, τάξη!</h2>
+    <p class="msg">Έχουμε <span style="color:var(--gold)">${S.stars}</span> αστέρια μέχρι τώρα!</p>
+    <div class="bar"><button class="b-next" id="again">Επόμενη άσκηση →</button></div>`;
+    $('again').onclick=()=>{S.phase='setup';render()};
+    return;
+  }
+  const c=S.deck[S.i];const [name,col]=C[c.t];
+  $('turn').textContent=`Παιδί ${S.i+1} / ${S.n}`;
+  el.className='card';
+  let task='',body='';
+  if(c.t==='read'){task='Διάβασε δυνατά. Πάτα κάθε λέξη καθώς τη διαβάζεις.';
+    body=`<div class="read">${READ[c.k].split('|').map(l=>l.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ')).join('<br>')}</div>`}
+  if(c.t==='syll'){const parts=SYLL[c.k].split('-');task='Χτύπα παλαμάκια! Πόσες συλλαβές έχει η λέξη;';
+    body=`<div class="big">${esc(parts.join(''))}</div>
+    ${S.done?`<div class="syl">${parts.map((p,j)=>`<span style="background:${COLS[j%5]}">${esc(p)}</span>`).join('')}</div>`:''}
+    <div class="opts">${c.o.map(v=>`<button class="opt ${S.done&&v===parts.length?'ok':''} ${S.ans.includes(v)&&v!==parts.length?'no':''}" data-v="${v}">${v}</button>`).join('')}</div>`}
+  if(c.t==='plural'){const p=PLUR[c.k];task='Ένα… και πολλά! Ποιο είναι σωστό;';
+    body=`<div class="pic">${p[1]}</div><div class="big" style="font-size:clamp(40px,7vw,80px)">${esc(p[0])}</div>
+    <div class="pic" style="font-size:clamp(40px,6vw,70px)">${p[1]}${p[1]}${p[1]}</div>
+    <div class="opts">${c.o.map(v=>`<button class="opt ${S.done&&v===p[2]?'ok':''} ${S.ans.includes(v)&&v!==p[2]?'no':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`}
+  if(c.t==='pic'){const w=PIC[c.k][1];task='Τι βλέπεις; Διάβασε και διάλεξε τη σωστή λέξη.';
+    body=`<div class="pic">${PIC[c.k][0]}</div>
+    <div class="opts">${c.o.map(v=>`<button class="opt ${S.done&&v===w?'ok':''} ${S.ans.includes(v)&&v!==w?'no':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`}
+  if(c.t==='miss'){const [w,p]=MISS[c.k];task='Ποιο γράμμα λείπει από τη λέξη;';
+    const shown=S.done?w.slice(0,p)+`<span style="color:var(--green);text-decoration:underline">${w[p]}</span>`+w.slice(p+1):w.slice(0,p)+'_'+w.slice(p+1);
+    body=`<div class="big">${shown}</div>
+    <div class="opts">${c.o.map(v=>`<button class="opt ${S.done&&v===w[p]?'ok':''} ${S.ans.includes(v)&&v!==w[p]?'no':''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`}
+  if(c.t==='order'){const words=ORDER[c.k].split(' ');task='Βάλε τις λέξεις στη σειρά και διάβασε την πρόταση.';
+    const picked=S.ans;const left=c.o.filter(j=>!picked.includes(j));
+    body=`<div class="answer">${picked.map(j=>`<button class="chip" data-r="${j}" style="background:${S.done?'var(--green)':''};color:${S.done?'#fff':''}">${esc(words[j])}</button>`).join('')||'<span class="task">…</span>'}</div>
+    <div class="opts">${left.map(j=>`<button class="chip" data-a="${j}">${esc(words[j])}</button>`).join('')}</div>`}
+  const fb=S.msg?`<div class="msg" style="color:${S.msgOk?'var(--green)':'var(--red)'}">${S.msg}</div>`:'<div class="msg"></div>';
+  const showBtn=c.t==='read'?'':`<button class="b-show" id="show">Δείξε την απάντηση</button>`;
+  const starBtn=(c.t==='read'||c.t==='order')&&!S.starred?`<button class="b-star" id="star">⭐ Μπράβο!</button>`:'';
+  el.innerHTML=`<div class="top"><span class="child">Παιδί ${S.i+1}</span><span class="tag" style="background:${col}">${name}</span></div>
+  <p class="task">${task}</p><div class="stage">${body}${fb}</div>
+  <div class="bar"><button class="b-show" id="menu">☰ Αλλαγή άσκησης</button>${showBtn}${starBtn}<button class="b-next" id="next">${S.i+1<S.n?'Επόμενο παιδί →':'Τέλος παιχνιδιού →'}</button></div>`;
+  bind(c);
+}
+function correct(){S.done=true;S.msgOk=true;S.msg='Σωστά! Κερδίσαμε ένα αστέρι!';if(!S.starred){S.stars++;S.starred=true}}
+function bind(c){
+  const el=$('card');
+  if(c.t==='read')el.querySelectorAll('.read span').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.done)return;
+    let v=b.dataset.v,right;
+    if(c.t==='syll'){v=+v;right=SYLL[c.k].split('-').length}
+    if(c.t==='plural')right=PLUR[c.k][2];
+    if(c.t==='pic')right=PIC[c.k][1];
+    if(c.t==='miss')right=MISS[c.k][0][MISS[c.k][1]];
+    if(!S.ans.includes(v))S.ans.push(v);
+    if(v===right)correct();else{S.msgOk=false;S.msg='Όχι ακόμα, δοκίμασε ξανά!'}
+    render()});
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(S.done)return;S.ans.push(+b.dataset.a);S.msg='';
+    const words=ORDER[c.k].split(' ');
+    if(S.ans.length===words.length){if(S.ans.map(j=>words[j]).join(' ')===ORDER[c.k])correct();else{S.msgOk=false;S.msg='Κάτι δεν ταιριάζει. Πάτα μια λέξη για να τη γυρίσεις πίσω.'}}
+    render()});
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(S.done)return;S.ans=S.ans.filter(j=>j!==+b.dataset.r);S.msg='';render()});
+  const sw=$('show');if(sw)sw.onclick=()=>{S.done=true;S.msgOk=true;S.msg='Η σωστή απάντηση!';if(c.t==='order')S.ans=ORDER[c.k].split(' ').map((_,j)=>j);render()};
+  const st=$('star');if(st)st.onclick=()=>{S.stars++;S.starred=true;S.msgOk=true;S.msg='Μπράβο! Ένα αστέρι για την τάξη!';render()};
+  $('menu').onclick=()=>{S.phase='setup';render();window.scrollTo({top:0})};
+  $('next').onclick=()=>{S.i++;S.ans=[];S.done=false;S.msg='';S.starred=false;if(S.i>=S.n)S.phase='end';render();window.scrollTo({top:0})};
+}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&S.phase==='play')$('next')?.click()});
+
+/* χιόνι */
+const cv=$('snow'),cx=cv.getContext('2d');let fl=[];
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3,s:.3+Math.random()*.9}))};
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.75)';
+  for(const f of fl){cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();if(!still){f.y+=f.s;f.x+=Math.sin(f.y/40)*.3;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}}
+  if(!still)requestAnimationFrame(tick)};
+tick();
+
+const start=d=>{if(d&&d.phase)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
